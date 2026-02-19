@@ -1,0 +1,168 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+.dark {
+  --color-bg:              #0b0b0e;
+  --color-card:            #16161a;
+  --color-card-subtle:     #1e1e24;
+  --color-overlay:         #23232a;
+  --color-overlay-hover:   #2e2e38;
+  --color-text-primary:    #f8fafc;
+  --color-text-secondary:  #cbd5e1;
+  --color-text-muted:      #94a3b8;
+
+  --color-border-rgb:      255, 255, 255;
+  --color-border:          rgba(255, 255, 255, 0.12);
+  --color-border-subtle:   rgba(255, 255, 255, 0.06);
+  --color-border-strong:   rgba(255, 255, 255, 0.22);
+
+  --color-accent-rgb:      204, 255, 0;
+  --color-accent:          #ccff00;
+  --color-accent-hover:    #b8e600;
+  --color-accent-text:     #000000;
+  --color-accent-dim:      rgba(204, 255, 0, 0.12);
+  --color-accent-glow:     rgba(204, 255, 0, 0.25);
+
+  --color-scrollbar:       rgba(255, 255, 255, 0.10);
+  --color-scrollbar-hover: rgba(204, 255, 0, 0.40);
+  --card-shadow:           0 12px 36px -8px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.light {
+  --color-bg:              #e8ecf2;
+  --color-card:            #ffffff;
+  --color-card-subtle:     #f8fafc;
+  --color-overlay:         #e2e8f0;
+  --color-overlay-hover:   #cbd5e1;
+  --color-text-primary:    #0b0f19;
+  --color-text-secondary:  #1e293b;
+  --color-text-muted:      #475569;
+
+  --color-border-rgb:      203, 213, 225;
+  --color-border:          #cbd5e1;
+  --color-border-subtle:   #e2e8f0;
+  --color-border-strong:   #94a3b8;
+
+  --color-accent-rgb:      37, 99, 235;
+  --color-accent:          #2563eb;
+  --color-accent-hover:    #1d4ed8;
+  --color-accent-text:     #ffffff;
+  --color-accent-dim:      rgba(37, 99, 235, 0.12);
+  --color-accent-glow:     rgba(37, 99, 235, 0.25);
+
+  --color-scrollbar:       rgba(0, 0, 0, 0.18);
+  --color-scrollbar-hover: rgba(37, 99, 235, 0.60);
+  --card-shadow:           0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05), 0 14px 28px -4px rgba(15, 23, 42, 0.08);
+}
+
+@layer base {
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text-primary);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track {
+    background: var(--color-border-subtle);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-scrollbar);
+    border-radius: 999px;
+    transition: background 0.2s;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-scrollbar-hover);
+  }
+}
+
+.adaptive-highlight {
+  border-color: var(--color-accent) !important;
+  box-shadow: 0 0 0 2px var(--color-accent-dim), 0 0 25px var(--color-accent-glow) !important;
+  transform: scale(1.01);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.light .text-white {
+  color: var(--color-text-primary);
+}
+
+.light .text-slate-50 {
+  color: var(--color-text-primary);
+}
+
+.light .bg-fitbod-card,
+.light .bg-surface-card {
+  background-color: #ffffff;
+  border-color: #cbd5e1;
+  box-shadow: var(--card-shadow);
+}
+
+.light .bg-white\/5 {
+  background-color: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+.light .bg-white\/10 {
+  background-color: #f1f5f9;
+}
+
+.light .border-white\/5,
+.light .border-white\/10,
+.light .border-white\/20 {
+  border-color: #cbd5e1;
+}
+
+.light .text-fitbod-muted {
+  color: #475569;
+}
+
+.light select option {
+  background-color: #ffffff;
+  color: #0b0f19;
+}
+
+@layer utilities {
+  .animate-spin-slow {
+    animation: spin 8s linear infinite;
+  }
+
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  .custom-scrollbar::-webkit-scrollbar { width: 4px; height: 4px; }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: var(--color-border-subtle);
+    border-radius: 10px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: var(--color-accent);
+    border-radius: 10px;
+    transition: all 0.3s;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    filter: brightness(1.15);
+  }
+  .custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-accent) var(--color-border-subtle);
+  }
+
+  .expandable-grid {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 500ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .expandable-grid.expanded { grid-template-rows: 1fr; }
+  .expandable-content { overflow: hidden; }
+
+  .theme-transition {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+  }
+}
