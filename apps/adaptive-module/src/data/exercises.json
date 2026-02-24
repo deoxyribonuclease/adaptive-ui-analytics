@@ -1,0 +1,753 @@
+{
+  "exercises": [
+    {
+      "id": "bench-press",
+      "name": "Жим лежачи",
+      "muscles": [
+        "chest",
+        "triceps",
+        "deltoids"
+      ],
+      "presets": {
+        "ЛЕГКО": {
+          "reps": 12,
+          "weight": 30,
+          "duration": 45
+        },
+        "СЕРЕДНЬО": {
+          "reps": 10,
+          "weight": 60,
+          "duration": 60
+        },
+        "ВАЖКО": {
+          "reps": 6,
+          "weight": 100,
+          "duration": 90
+        }
+      }
+    },
+    {
+      "id": "push-ups",
+      "name": "Віджимання від підлоги",
+      "muscles": [
+        "chest",
+        "triceps"
+      ],
+      "presets": {
+        "ЛЕГКО": {
+          "reps": 10,
+          "weight": 0,
+          "duration": 30
+        },
+        "СЕРЕДНЬО": {
+          "reps": 20,
+          "weight": 0,
+          "duration": 45
+        },
+        "ВАЖКО": {
+          "reps": 35,
+          "weight": 0,
+          "duration": 60
+        }
+      }
+    },
+    {
+      "id": "incline-press",
+      "name": "Жим гантелей під кутом",
+      "muscles": [
+        "chest",
+        "deltoids"
+      ],
+      "presets": {
+        "ЛЕГКО": {
+          "reps": 12,
+          "weight": 10,
+          "duration": 50
+        },
+        "СЕРЕДНЬО": {
+          "reps": 10,
+          "weight": 22,
+          "duration": 60
+        },
+        "ВАЖКО": {
+          "reps": 8,
+          "weight": 36,
+          "duration": 80
+        }
+      }
+    },
+    {
+      "id": "cable-flys",
+      "name": "Розведення в кросовері",
+      "muscles": [
+        "chest"
+      ],
+      "presets": {
+        "ЛЕГКО": {
+          "reps": 15,
+          "weight": 10,
+          "duration": 40
+        },
+        "СЕРЕДНЬО": {
+          "reps": 12,
+          "weight": 20,
+          "duration": 50
+        },
+        "ВАЖКО": {
+          "reps": 10,
+          "weight": 30,
+          "duration": 60
+        }
+      }
+    },
+    {
+      "id": "squats",
+      "name": "Присідання зі штангою",
+      "muscles": [
+        "quadriceps",
+        "gluteal"
+      ],
+      "presets": {
+        "ЛЕГКО": {
+          "reps": 15,
+          "weight": 20,
+          "duration": 60
+        },
+        "СЕРЕДНЬО": {
+          "reps": 12,
+          "weight": 70,
+          "duration": 75
+        },
+        "ВАЖКО": {
+          "reps": 8,
+          "weight": 120,
+          "duration": 90
+        }
+      }
+    },
+    {
+      "id": "leg-press",
+      "name": "Жим ногами",
+      "muscles": [
+        "quadriceps",
+        "gluteal",
+        "hamstring"
+      ],
+      "presets": {
+        "ЛЕГКО": {
+          "reps": 15,
+          "weight": 40,
+          "duration": 45
+        },
+        "СЕРЕДНЬО": {
+          "reps": 12,
+          "weight": 100,
+          "duration": 60
+        },
+        "ВАЖКО": {
+          "reps": 10,
+          "weight": 180,
+          "duration": 75
+        }
+      }
+    },
+    {
+      "id": "lunges",
+      "name": "Випади з гантелями",
+      "muscles": [
+        "quadriceps",
+        "gluteal",
+        "hamstring"
+      ],
+      "presets": {
+        "ЛЕГКО": {
+          "reps": 12,
+          "weight": 5,
+          "duration": 50
+        },
+        "СЕРЕДНЬО": {
+          "reps": 10,
+          "weight": 12,
+          "duration": 60
+        },
+        "ВАЖКО": {
+          "reps": 8,
+          "weight": 20,
+          "duration": 70
+        }
+      }
+    },
+    {
+      "id": "leg-extensions",
+      "name": "Розгинання ніг",
+      "muscles": [
+        "quadriceps"
+      ],
+      "presets": {
+        "ЛЕГКО": {
+          "reps": 15,
+          "weight": 10,
+          "duration": 40
+        },
+        "СЕРЕДНЬО": {
+          "reps": 12,
+          "weight": 25,
+          "duration": 50
+        },
+        "ВАЖКО": {
+          "reps": 10,
+          "weight": 40,
+          "duration": 60
+        }
+      }
+    },
+    {
+      "id": "leg-curls",
+      "name": "Згинання ніг",
+      "muscles": [
+        "hamstring"
+      ],
+      "presets": {
+        "ЛЕГКО": {
+          "reps": 15,
+          "weight": 10,
+          "duration": 40
+        },
+        "СЕРЕДНЬО": {
+          "reps": 12,
+          "weight": 25,
+          "duration": 50
+        },
+        "ВАЖКО": {
+          "reps": 10,
+          "weight": 40,
+          "duration": 60
+        }
+      }
+    },
+    {
+      "id": "calf-raises",
+      "name": "Підйоми на литки",
+      "muscles": [
+        "calves"
+      ],
+      "presets": {
+        "ЛЕГКО": {
+          "reps": 20,
+          "weight": 10,
+          "duration": 45
+        },
+        "СЕРЕДНЬО": {
+          "reps": 15,
+          "weight": 30,
+          "duration": 60
+        },
+        "ВАЖКО": {
+          "reps": 10,
+          "weight": 60,
+          "duration": 70
+        }
+      }
+    },
+    {
+      "id": "adductor-machine",
+      "name": "Зведення ніг у тренажері",
+      "muscles": [
+        "adductor"
+      ],
+      "presets": {
+        "ЛЕГКО": {
+          "reps": 15,
+          "weight": 15,
+          "duration": 45
+        },
+        "СЕРЕДНЬО": {
+          "reps": 12,
+          "weight": 35,
+          "duration": 60
+        },
+        "ВАЖКО": {
+          "reps": 10,
+          "weight": 55,
+          "duration": 70
+        }
+      }
+    },
+    {
+      "id": "abductor-machine",
+      "name": "Розведення ніг у тренажері",
+      "muscles": [
+        "abductor",
+        "gluteal"
+      ],
+      "presets": {
+        "ЛЕГКО": {
+          "reps": 15,
+          "weight": 15,
+          "duration": 45
+        },
+        "СЕРЕДНЬО": {
+          "reps": 12,
+          "weight": 35,
+          "duration": 60
+        },
+        "ВАЖКО": {
+          "reps": 10,
+          "weight": 55,
+          "duration": 70
+        }
+      }
+    },
+    {
+      "id": "deadlift",
+      "name": "Станова тяга",
+      "muscles": [
+        "lower-back",
+        "hamstring",
+        "gluteal",
+        "trapezius"
+      ],
+      "presets": {
+        "ЛЕГКО": {
+          "reps": 10,
+          "weight": 40,
+          "duration": 60
+        },
+        "СЕРЕДНЬО": {
+          "reps": 8,
+          "weight": 100,
+          "duration": 80
+        },
+        "ВАЖКО": {
+          "reps": 5,
+          "weight": 160,
+          "duration": 100
+        }
+      }
+    },
+    {
+      "id": "pull-ups",
+      "name": "Підтягування",
+      "muscles": [
+        "latissimus-dorsi",
+        "trapezius",
+        "biceps",
+        "back"
+      ],
+      "presets": {
+        "ЛЕГКО": {
+          "reps": 8,
+          "weight": 0,
+          "duration": 45
+        },
+        "СЕРЕДНЬО": {
+          "reps": 12,
+          "weight": 0,
+          "duration": 60
+        },
+        "ВАЖКО": {
+          "reps": 15,
+          "weight": 5,
+          "duration": 75
+        }
+      }
+    },
+    {
+      "id": "lat-pulldown",
+      "name": "Тяга верхнього блоку",
+      "muscles": [
+        "latissimus-dorsi",
+        "biceps",
+        "back"
+      ],
+      "presets": {
+        "ЛЕГКО": {
+          "reps": 12,
+          "weight": 25,
+          "duration": 45
+        },
+        "СЕРЕДНЬО": {
+          "reps": 10,
+          "weight": 45,
+          "duration": 60
+        },
+        "ВАЖКО": {
+          "reps": 8,
+          "weight": 70,
+          "duration": 75
+        }
+      }
+    },
+    {
+      "id": "barbell-row",
+      "name": "Тяга штанги в нахилі",
+      "muscles": [
+        "latissimus-dorsi",
+        "trapezius",
+        "lower-back",
+        "back"
+      ],
+      "presets": {
+        "ЛЕГКО": {
+          "reps": 12,
+          "weight": 20,
+          "duration": 45
+        },
+        "СЕРЕДНЬО": {
+          "reps": 10,
+          "weight": 50,
+          "duration": 60
+        },
+        "ВАЖКО": {
+          "reps": 8,
+          "weight": 80,
+          "duration": 75
+        }
+      }
+    },
+    {
+      "id": "hyperextensions",
+      "name": "Гіперекстензія",
+      "muscles": [
+        "lower-back",
+        "gluteal"
+      ],
+      "presets": {
+        "ЛЕГКО": {
+          "reps": 15,
+          "weight": 0,
+          "duration": 45
+        },
+        "СЕРЕДНЬО": {
+          "reps": 12,
+          "weight": 10,
+          "duration": 60
+        },
+        "ВАЖКО": {
+          "reps": 10,
+          "weight": 20,
+          "duration": 70
+        }
+      }
+    },
+    {
+      "id": "overhead-press",
+      "name": "Армійський жим",
+      "muscles": [
+        "deltoids",
+        "triceps"
+      ],
+      "presets": {
+        "ЛЕГКО": {
+          "reps": 12,
+          "weight": 15,
+          "duration": 50
+        },
+        "СЕРЕДНЬО": {
+          "reps": 10,
+          "weight": 35,
+          "duration": 60
+        },
+        "ВАЖКО": {
+          "reps": 8,
+          "weight": 60,
+          "duration": 75
+        }
+      }
+    },
+    {
+      "id": "lateral-raises",
+      "name": "Махи гантелями в сторони",
+      "muscles": [
+        "deltoids"
+      ],
+      "presets": {
+        "ЛЕГКО": {
+          "reps": 15,
+          "weight": 5,
+          "duration": 40
+        },
+        "СЕРЕДНЬО": {
+          "reps": 12,
+          "weight": 10,
+          "duration": 50
+        },
+        "ВАЖКО": {
+          "reps": 10,
+          "weight": 15,
+          "duration": 60
+        }
+      }
+    },
+    {
+      "id": "face-pulls",
+      "name": "Тяга до обличчя",
+      "muscles": [
+        "deltoids",
+        "trapezius",
+        "upper-back"
+      ],
+      "presets": {
+        "ЛЕГКО": {
+          "reps": 15,
+          "weight": 15,
+          "duration": 40
+        },
+        "СЕРЕДНЬО": {
+          "reps": 12,
+          "weight": 30,
+          "duration": 50
+        },
+        "ВАЖКО": {
+          "reps": 10,
+          "weight": 45,
+          "duration": 60
+        }
+      }
+    },
+    {
+      "id": "bicep-curls",
+      "name": "Підйом штанги на біцепс",
+      "muscles": [
+        "biceps"
+      ],
+      "presets": {
+        "ЛЕГКО": {
+          "reps": 15,
+          "weight": 10,
+          "duration": 45
+        },
+        "СЕРЕДНЬО": {
+          "reps": 12,
+          "weight": 25,
+          "duration": 55
+        },
+        "ВАЖКО": {
+          "reps": 8,
+          "weight": 45,
+          "duration": 70
+        }
+      }
+    },
+    {
+      "id": "hammer-curls",
+      "name": "Молотки з гантелями",
+      "muscles": [
+        "biceps",
+        "forearm"
+      ],
+      "presets": {
+        "ЛЕГКО": {
+          "reps": 15,
+          "weight": 10,
+          "duration": 45
+        },
+        "СЕРЕДНЬО": {
+          "reps": 12,
+          "weight": 20,
+          "duration": 55
+        },
+        "ВАЖКО": {
+          "reps": 8,
+          "weight": 35,
+          "duration": 70
+        }
+      }
+    },
+    {
+      "id": "tricep-extensions",
+      "name": "Розгинання рук на трицепс",
+      "muscles": [
+        "triceps"
+      ],
+      "presets": {
+        "ЛЕГКО": {
+          "reps": 15,
+          "weight": 10,
+          "duration": 40
+        },
+        "СЕРЕДНЬО": {
+          "reps": 12,
+          "weight": 25,
+          "duration": 50
+        },
+        "ВАЖКО": {
+          "reps": 10,
+          "weight": 40,
+          "duration": 60
+        }
+      }
+    },
+    {
+      "id": "skull-crushers",
+      "name": "Французький жим",
+      "muscles": [
+        "triceps"
+      ],
+      "presets": {
+        "ЛЕГКО": {
+          "reps": 12,
+          "weight": 15,
+          "duration": 45
+        },
+        "СЕРЕДНЬО": {
+          "reps": 10,
+          "weight": 30,
+          "duration": 55
+        },
+        "ВАЖКО": {
+          "reps": 8,
+          "weight": 45,
+          "duration": 70
+        }
+      }
+    },
+    {
+      "id": "wrist-curls",
+      "name": "Згинання зап'ясть",
+      "muscles": [
+        "forearm"
+      ],
+      "presets": {
+        "ЛЕГКО": {
+          "reps": 20,
+          "weight": 10,
+          "duration": 40
+        },
+        "СЕРЕДНЬО": {
+          "reps": 15,
+          "weight": 20,
+          "duration": 50
+        },
+        "ВАЖКО": {
+          "reps": 10,
+          "weight": 30,
+          "duration": 60
+        }
+      }
+    },
+    {
+      "id": "crunches",
+      "name": "Скручування",
+      "muscles": [
+        "abs"
+      ],
+      "presets": {
+        "ЛЕГКО": {
+          "reps": 15,
+          "weight": 0,
+          "duration": 40
+        },
+        "СЕРЕДНЬО": {
+          "reps": 25,
+          "weight": 0,
+          "duration": 60
+        },
+        "ВАЖКО": {
+          "reps": 40,
+          "weight": 0,
+          "duration": 75
+        }
+      }
+    },
+    {
+      "id": "planks",
+      "name": "Планка",
+      "muscles": [
+        "abs",
+        "obliques",
+        "lower-back"
+      ],
+      "presets": {
+        "ЛЕГКО": {
+          "reps": 1,
+          "weight": 0,
+          "duration": 30
+        },
+        "СЕРЕДНЬО": {
+          "reps": 1,
+          "weight": 0,
+          "duration": 60
+        },
+        "ВАЖКО": {
+          "reps": 1,
+          "weight": 0,
+          "duration": 120
+        }
+      }
+    },
+    {
+      "id": "russian-twists",
+      "name": "Російські скручування",
+      "muscles": [
+        "obliques",
+        "abs"
+      ],
+      "presets": {
+        "ЛЕГКО": {
+          "reps": 20,
+          "weight": 0,
+          "duration": 45
+        },
+        "СЕРЕДНЬО": {
+          "reps": 30,
+          "weight": 10,
+          "duration": 60
+        },
+        "ВАЖКО": {
+          "reps": 40,
+          "weight": 20,
+          "duration": 75
+        }
+      }
+    },
+    {
+      "id": "leg-raises",
+      "name": "Підйоми ніг",
+      "muscles": [
+        "abs"
+      ],
+      "presets": {
+        "ЛЕГКО": {
+          "reps": 12,
+          "weight": 0,
+          "duration": 40
+        },
+        "СЕРЕДНЬО": {
+          "reps": 20,
+          "weight": 0,
+          "duration": 55
+        },
+        "ВАЖКО": {
+          "reps": 30,
+          "weight": 5,
+          "duration": 70
+        }
+      }
+    },
+    {
+      "id": "neck-curls",
+      "name": "Згинання шиї з вагою",
+      "muscles": [
+        "neck"
+      ],
+      "presets": {
+        "ЛЕГКО": {
+          "reps": 15,
+          "weight": 5,
+          "duration": 30
+        },
+        "СЕРЕДНЬО": {
+          "reps": 12,
+          "weight": 10,
+          "duration": 45
+        },
+        "ВАЖКО": {
+          "reps": 10,
+          "weight": 20,
+          "duration": 60
+        }
+      }
+    }
+  ]
+}
