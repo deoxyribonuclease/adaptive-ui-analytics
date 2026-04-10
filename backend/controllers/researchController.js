@@ -2,6 +2,51 @@ const sessionService = require('../services/sessionService');
 const telemetryService = require('../services/telemetryService');
 const ResearchSession = require('../models/ResearchSession');
 
+let currentAdaptationConfig = {
+    focus: true,
+    scale: true,
+    highlight: true,
+    sort: true,
+    updatedAt: Date.now()
+};
+
+let sseClients = [];
+
+const broadcastAdaptationConfig = () => {
+    const payload = `data: ${JSON.stringify(currentAdaptationConfig)}\n\n`;
+    sseClients.forEach(client => client.write(payload));
+};
+
+const getAdaptationConfig = (req, res) => {
+    res.json(currentAdaptationConfig);
+};
+
+const updateAdaptationConfig = (req, res) => {
+    const updates = req.body;
+    currentAdaptationConfig = {
+        ...currentAdaptationConfig,
+        ...updates,
+        updatedAt: Date.now()
+    };
+    broadcastAdaptationConfig();
+    res.json({ message: 'Конфігурацію адаптацій оновлено', config: currentAdaptationConfig });
+};
+
+const streamAdaptationConfig = (req, res) => {
+    res.setHeader('Content-Type', 'text/event-stream');
+    res.setHeader('Cache-Control', 'no-cache');
+    res.setHeader('Connection', 'keep-alive');
+    res.flushHeaders();
+
+    res.write(`data: ${JSON.stringify(currentAdaptationConfig)}\n\n`);
+
+    sseClients.push(res);
+
+    req.on('close', () => {
+        sseClients = sseClients.filter(c => c !== res);
+    });
+};
+
 const getStats = async (req, res) => {
     try {
         const stats = await sessionService.getStats();
@@ -237,4 +282,12 @@ const exportAll = async (req, res) => {
     }
 };
 
-module.exports = { getStats, exportSession, exportCsv, exportAll };
+module.exports = {
+    getStats,
+    exportSession,
+    exportCsv,
+    exportAll,
+    getAdaptationConfig,
+    updateAdaptationConfig,
+    streamAdaptationConfig
+};
