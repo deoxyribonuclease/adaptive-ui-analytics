@@ -5,6 +5,9 @@ const {
     exportSession,
     exportCsv,
     exportAll,
+    renameRespondent,
+    terminateSession,
+    deleteSession,
     getAdaptationConfig,
     updateAdaptationConfig,
     streamAdaptationConfig
@@ -19,5 +22,8 @@ router.get('/stats', verifyToken(['researcher']), getStats);
 router.get('/export/csv', verifyToken(['researcher']), exportCsv);
 router.get('/export-all', verifyToken(['researcher']), exportAll);
 router.get('/export/:id', verifyToken(['researcher']), exportSession);
+router.patch('/sessions/:id/respondent', verifyToken(['researcher']), renameRespondent);
+router.patch('/sessions/:id/terminate', verifyToken(['researcher']), terminateSession);
+router.delete('/sessions/:id', verifyToken(['researcher']), deleteSession);
 
 module.exports = router;

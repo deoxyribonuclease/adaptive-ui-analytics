@@ -282,11 +282,79 @@ const exportAll = async (req, res) => {
     }
 };
 
+const renameRespondent = async (req, res) => {
+    try {
+        const { id } = req.params;
+        const { respondent } = req.body;
+        if (!respondent || typeof respondent !== 'string' || respondent.trim().length === 0) {
+            return res.status(400).json({ error: 'Поле respondent не може бути порожнім' });
+        }
+        const session = await ResearchSession.findByPk(Number(id));
+        if (!session) {
+            return res.status(404).json({ error: 'Сесію не знайдено' });
+        }
+        const updatedDeviceInfo = { ...(session.deviceInfo || {}), respondent: respondent.trim() };
+        await session.update({ deviceInfo: updatedDeviceInfo });
+        res.json({ message: 'Ім\'я респондента оновлено', respondent: respondent.trim(), sessionId: Number(id) });
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+};
+
+const terminateSession = async (req, res) => {
+    try {
+        const { id } = req.params;
+        const session = await ResearchSession.findByPk(Number(id));
+        if (!session) return res.status(404).json({ error: 'Сесію не знайдено' });
+
+        if (session.status !== 'active') {
+            return res.status(400).json({ error: 'Сесія вже не є активною' });
+        }
+
+        const endTime = new Date();
+        const durationSeconds = (endTime - new Date(session.startTime)) / 1000;
+
+        await session.update({
+            status: 'abandoned',
+            endTime,
+            durationSeconds
+        });
+
+        res.json({ message: 'Сесію примусово завершено', session });
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+};
+
+const deleteSession = async (req, res) => {
+    try {
+        const { id } = req.params;
+        const session = await ResearchSession.findByPk(Number(id));
+        if (!session) return res.status(404).json({ error: 'Сесію не знайдено' });
+
+        const TelemetryEvent = require('../models/TelemetryEvent');
+        const UXMetrics = require('../models/UXMetrics');
+        const UIAdaptation = require('../models/UIAdaptation');
+
+        await TelemetryEvent.destroy({ where: { sessionId: session.id } });
+        await UXMetrics.destroy({ where: { sessionId: session.id } });
+        await UIAdaptation.destroy({ where: { sessionId: session.id } });
+        await session.destroy();
+
+        res.json({ message: 'Сесію та всі її дані успішно видалено', id: session.id });
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+};
+
 module.exports = {
     getStats,
     exportSession,
     exportCsv,
     exportAll,
+    renameRespondent,
+    terminateSession,
+    deleteSession,
     getAdaptationConfig,
     updateAdaptationConfig,
     streamAdaptationConfig
