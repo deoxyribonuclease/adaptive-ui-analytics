@@ -1,10 +1,14 @@
 {
   "name": "neurofit-adaptive-ui",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.5.0",
+  "description": "Adaptive user interface research system with behavioral analytics",
   "workspaces": [
     "apps/*",
     "backend"
   ],
-  "scripts": {}
+  "scripts": {
+    "dev:backend": "npm --workspace=backend run dev",
+    "start:backend": "npm --workspace=backend run start"
+  }
 }
