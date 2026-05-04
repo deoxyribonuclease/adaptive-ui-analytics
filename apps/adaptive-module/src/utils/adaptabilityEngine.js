@@ -82,6 +82,29 @@ export const calculateUXScore = (effectiveness, efficiency, satisfaction) => {
   return Math.min(100, Math.max(0, Math.round(score)));
 };
 
+export const calculateFocusHierarchy = (stressLevel, focusStatus) => {
+  if (stressLevel > 0.65) return { primary: 1, secondary: 0.25, tertiary: 0.1 };
+  if (stressLevel > 0.35 || focusStatus === 'confused') return { primary: 1, secondary: 0.6, tertiary: 0.4 };
+  return { primary: 1, secondary: 1, tertiary: 1 };
+};
+
+export const calculateElasticity = (errorRate, pathEfficiency) => {
+  if (errorRate > 0.5 || pathEfficiency < 0.5) return 1.1;
+  return 1.0;
+};
+
+export const detectPatterns = (telemetry, worldModel, state) => {
+  const patterns = [];
+  const { hesitationTime = 0, interactionLog = [] } = telemetry || {};
+  const { selectedMuscles = [], currentExercise, isTimerActive } = state || {};
+  if (isTimerActive) return [];
+  if (hesitationTime > 8000 && selectedMuscles.length === 0) patterns.push("Потрібна допомога?");
+  if (currentExercise && hesitationTime > 15000 && !isTimerActive) patterns.push("Чи готові почати?");
+  const recentDeadClicks = interactionLog.slice(-15).filter(l => l.type === 'dead_click').length;
+  if (recentDeadClicks >= 8) patterns.push("Труднощі з кліками?");
+  return patterns;
+};
+
 export const calculatePathEfficiency = (points) => {
   if (!points || points.length < 5) return 1;
   const smoothed = smoothPath(points);
@@ -95,4 +118,9 @@ export const calculatePathEfficiency = (points) => {
   if (actualDist > 25 && idealDist < 12) return 0.2;
   if (idealDist < 8) return 1;
   return actualDist > 0 ? Math.max(0, Math.min(idealDist / actualDist, 1)) : 1;
+};
+
+export const recommendUIMode = (predictedSuccess, UI_MODES) => {
+  if ((predictedSuccess ?? 0.8) < 0.45) return UI_MODES.ASSISTED;
+  return UI_MODES.STANDARD;
 };
