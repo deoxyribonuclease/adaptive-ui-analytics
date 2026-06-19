@@ -54,6 +54,14 @@ export const postAdaptation = async (adaptationData) => {
     }
 };
 
+export const postBatch = async (batchData) => {
+    try {
+        const res = await api.post('/telemetry/batch', batchData);
+        return res.data;
+    } catch (err) {
+        console.warn('[Telemetry] postBatch failed:', err.message);
+    }
+};
 
 export const getStats = async (token) => {
     const res = await axios.get(`${BASE_URL}/research/stats`, {
