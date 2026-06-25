@@ -7,6 +7,7 @@ import { store } from '../store/index';
 
 export const useTelemetry = () => {
   const mousePath = useRef([]);
+  const newPointsSinceRecalc = useRef(0);
   const lastActivityTime = useRef(Date.now());
 
   useEffect(() => {
@@ -42,8 +43,10 @@ export const useTelemetry = () => {
 
       mousePath.current.push({ x: e.clientX, y: e.clientY, t: Date.now() });
       if (mousePath.current.length > 100) mousePath.current.shift();
+      newPointsSinceRecalc.current += 1;
 
-      if (mousePath.current.length > 40 && mousePath.current.length % 5 === 0) {
+      if (mousePath.current.length > 40 && newPointsSinceRecalc.current >= 5) {
+        newPointsSinceRecalc.current = 0;
         updateTelemetry({ pathEfficiency: calculatePathEfficiency(mousePath.current) });
       }
 
