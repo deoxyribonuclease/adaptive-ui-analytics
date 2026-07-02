@@ -1,6 +1,7 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useCallback, useRef } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { setSessionData } from '../store/appSlice';
+import { setSessionData, resetApp } from '../store/appSlice';
+import { resetRuntime } from '../store/runtimeSlice';
 import * as telemetryApi from '../api/telemetryApi';
 
 export const useSession = () => {
@@ -75,5 +76,17 @@ export const useSession = () => {
         return () => window.removeEventListener('beforeunload', handleUnload);
     }, [sessionToken, uiMode, theme]);
 
-    return { sessionToken };
+    const finishSession = useCallback(async (exportedJson = null) => {
+        if (!sessionToken) return;
+        try {
+            await telemetryApi.endSession(sessionToken, exportedJson);
+            dispatch(resetApp());
+            dispatch(resetRuntime());
+            telemetryApi.setApiSessionToken(null);
+        } catch (err) {
+            console.warn('[Session] finishSession error:', err.message);
+        }
+    }, [sessionToken, dispatch]);
+
+    return { sessionToken, finishSession };
 };
