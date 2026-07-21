@@ -166,3 +166,14 @@
     transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
   }
 }
+
+.adaptive-fade:hover,
+.adaptive-fade:focus-within {
+  opacity: 1 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .adaptive-fade {
+    transition: none !important;
+  }
+}
