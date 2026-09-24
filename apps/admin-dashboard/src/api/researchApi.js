@@ -39,3 +39,12 @@ export const fetchAdaptationConfig = () =>
 
 export const updateAdaptationConfig = (config) =>
     api.post('/research/adaptation-config', config).then(r => r.data);
+
+export const renameRespondent = (id, respondent) =>
+    api.patch(`/research/sessions/${id}/respondent`, { respondent }).then(r => r.data);
+
+export const terminateSession = (id) =>
+    api.patch(`/research/sessions/${id}/terminate`).then(r => r.data);
+
+export const deleteSession = (id) =>
+    api.delete(`/research/sessions/${id}`).then(r => r.data);
