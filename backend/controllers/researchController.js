@@ -14,7 +14,12 @@ let sseClients = [];
 
 const broadcastAdaptationConfig = () => {
     const payload = `data: ${JSON.stringify(currentAdaptationConfig)}\n\n`;
-    sseClients.forEach(client => client.write(payload));
+    sseClients.forEach(client => {
+        try {
+            client.write(payload);
+        } catch (e) {
+        }
+    });
 };
 
 const getAdaptationConfig = (req, res) => {
