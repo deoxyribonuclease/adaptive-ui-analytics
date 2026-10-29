@@ -1,4 +1,5 @@
 const fs = require('fs');
+const path = require('path');
 
 async function fetchVideo(query) {
   try {
@@ -12,7 +13,7 @@ async function fetchVideo(query) {
 }
 
 async function run() {
-  const file = 'src/data/exercises.json';
+  const file = path.join(__dirname, '..', 'src', 'data', 'exercises.json');
   let data = JSON.parse(fs.readFileSync(file, 'utf8'));
 
   for (let ex of data.exercises) {

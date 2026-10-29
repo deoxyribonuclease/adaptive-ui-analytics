@@ -1,6 +1,7 @@
 const fs = require('fs');
+const path = require('path');
 
-const file = 'src/data/exercises.json';
+const file = path.join(__dirname, '..', 'src', 'data', 'exercises.json');
 let data = JSON.parse(fs.readFileSync(file, 'utf8'));
 
 const cache = {

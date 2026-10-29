@@ -1,4 +1,5 @@
 const fs = require('fs');
+const path = require('path');
 
 const fixClasses = (filePath) => {
   let content = fs.readFileSync(filePath, 'utf8');
@@ -24,10 +25,10 @@ const fixClasses = (filePath) => {
 }
 
 const files = [
-  'src/components/AdaptiveWorkoutForm.jsx',
-  'src/components/MuscleMap.jsx',
-  'src/components/RoutineBuilder.jsx',
-  'src/components/WorkoutHistory.jsx'
+  path.join(__dirname, '..', 'src', 'components', 'AdaptiveWorkoutForm.jsx'),
+  path.join(__dirname, '..', 'src', 'components', 'MuscleMap.jsx'),
+  path.join(__dirname, '..', 'src', 'components', 'RoutineBuilder.jsx'),
+  path.join(__dirname, '..', 'src', 'components', 'WorkoutHistory.jsx')
 ];
 
 files.forEach(fixClasses);
