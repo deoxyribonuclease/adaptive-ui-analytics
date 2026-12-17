@@ -85,6 +85,7 @@ const AdaptiveWorkoutForm = () => {
   const [isStopwatch, setIsStopwatch] = useState(false);
   const [isFinished, setIsFinished] = useState(false);
   const [resetCountdown, setResetCountdown] = useState(0);
+  const guideRef = React.useRef(null);
   const [showGuide, setShowGuide] = useState(false);
   const [gifError, setGifError] = useState(false);
   const [hasStartedSet, setHasStartedSet] = useState(false);
@@ -111,8 +112,7 @@ const AdaptiveWorkoutForm = () => {
     setHasStartedSet(false);
     setResetCountdown(0);
     setGifError(false);
-    if (isAssisted) setShowGuide(true);
-    else setShowGuide(false);
+    guideRef.current?.close();
   }, [currentExercise?.id, workoutDifficulty, uiMode, isAssisted, preset.weight, preset.reps, preset.duration, setIsTimerActive]);
 
   useEffect(() => {
@@ -283,12 +283,18 @@ const AdaptiveWorkoutForm = () => {
           </select>
         </div>
         <button
-          onClick={() => setShowGuide(!showGuide)}
-          disabled={!currentExercise}
+          type="button"
+          aria-haspopup="dialog"
+          onClick={() => {
+            setGifError(false);
+            setShowGuide(true);
+            guideRef.current.showModal();
+          }}
+          disabled={!currentGifUrl}
           title="Показати техніку виконання"
           aria-label="Показати техніку виконання"
           className={`p-3.5 rounded-2xl border-2 transition-all ${
-            showGuide ? 'bg-accent text-accent-text border-accent shadow-sm' :
+            showGuide || isAssisted ? 'bg-accent text-accent-text border-accent shadow-sm' :
             'bg-slate-50 dark:bg-[var(--color-overlay)] border-slate-300 dark:border-white/10 text-slate-800 dark:text-white hover:border-slate-400 opacity-90 disabled:opacity-40 disabled:cursor-not-allowed shadow-sm'
           }`}
         >
@@ -318,37 +324,46 @@ const AdaptiveWorkoutForm = () => {
         </div>
       )}
 
-      {showGuide && currentGifUrl && (
-        <div className="mb-6 rounded-2xl overflow-hidden border-2 border-slate-300 dark:border-white/10 bg-white shadow-lg animate-in fade-in zoom-in-95 duration-300">
-          <div className="flex items-center justify-between px-4 py-2 bg-slate-100 border-b border-slate-200">
-            <span className="text-[11px] font-black uppercase tracking-wider text-slate-700 truncate pr-2">
-              {currentExercise.name}
-            </span>
+      <dialog
+        ref={guideRef}
+        aria-label={currentExercise?.name}
+        onClose={() => setShowGuide(false)}
+        onClick={event => {
+          if (event.target === event.currentTarget) event.currentTarget.close();
+        }}
+        className="m-auto w-[min(92vw,36rem)] max-h-[90dvh] overflow-auto overscroll-contain rounded-3xl border border-[var(--color-border-strong)] bg-[var(--color-card)] text-[var(--color-text-primary)] p-0 shadow-2xl backdrop:bg-black/60 backdrop:backdrop-blur-sm"
+      >
+        <div>
+          <header className="flex items-center justify-between gap-3 border-b border-[var(--color-border)] px-5 py-3">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider text-accent">Техніка виконання</p>
+              <h2 className="text-lg font-black">{currentExercise?.name}</h2>
+            </div>
             <button
-              onClick={() => setShowGuide(false)}
+              type="button"
+              onClick={() => guideRef.current.close()}
               aria-label="Закрити підказку"
-              className="p-1 text-slate-500 rounded-full hover:bg-slate-200 hover:text-slate-900 transition-colors"
+              className="rounded-full bg-[var(--color-overlay)] p-3 hover:bg-[var(--color-overlay-hover)] focus-visible:outline-accent"
             >
-              <X size={14} />
+              <X size={20} />
             </button>
-          </div>
-          <div className="flex items-center justify-center p-3 bg-white min-h-[160px]">
-            {gifError ? (
-              <span className="text-xs font-semibold text-slate-500 text-center px-4">
+          </header>
+          <div className="flex h-[min(62dvh,30rem)] items-center justify-center p-4">
+            {showGuide && (gifError ? (
+              <p role="alert" className="text-center text-sm text-[var(--color-text-secondary)]">
                 Не вдалося завантажити анімацію вправи. Перевірте підключення до інтернету.
-              </span>
+              </p>
             ) : (
               <img
-                key={currentExercise.id}
                 src={currentGifUrl}
-                alt={currentExercise.name}
+                alt={currentExercise?.name}
                 onError={() => setGifError(true)}
-                className="w-full max-h-60 object-contain rounded-lg select-none"
+                className="h-full w-full select-none object-contain dark:invert dark:hue-rotate-180 dark:mix-blend-screen"
               />
-            )}
+            ))}
           </div>
         </div>
-      )}
+      </dialog>
 
       <div
         className={`flex flex-col items-center justify-center p-6 bg-slate-50 dark:bg-white/5 rounded-3xl border-2 border-slate-300 dark:border-white/10 mb-6 relative overflow-hidden transition-all duration-500 ${
