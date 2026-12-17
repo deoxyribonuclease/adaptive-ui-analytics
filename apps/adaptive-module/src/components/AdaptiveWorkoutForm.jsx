@@ -4,7 +4,10 @@ import { useAdaptiveUI } from '../hooks/useAdaptiveUI';
 import useRuntimeStore, { UI_MODES, WORKOUT_DIFFICULTY } from '../store/useRuntimeStore';
 import { Play, Pause, RotateCcw, HelpCircle, Sparkles, CheckCircle, Dumbbell } from 'lucide-react';
 import ExerciseGuide from './ExerciseGuide';
-import exerciseData from '../data/exercises.json';
+import { useDispatch, useSelector } from 'react-redux';
+import { completeGuideStep } from '../store/runtimeSlice';
+import { getGuideUrl } from '../utils/workoutHints';
+import * as telemetryApi from '../api/telemetryApi';
 
 const formatTime = (seconds) => {
   const mins = Math.floor(seconds / 60);
@@ -46,7 +49,10 @@ const CircularTimer = ({ duration, timeLeft, isStopwatch }) => {
 
 const AdaptiveWorkoutForm = () => {
   const { currentExercise, exercises, setCurrentExerciseById, logSession, selectedMuscles, isTimerActive, setIsTimerActive, removeFromRoutine, routine, activeRoutineId, setActiveRoutineId } = useStore();
-  const { uiMode, workoutDifficulty, setWorkoutDifficulty, logInteraction, updateTelemetry, adaptationConfig } = useRuntimeStore();
+  const dispatch = useDispatch();
+  const theme = useSelector(state => state.theme.theme);
+  const { isHighlighted: highlightGuide } = useAdaptiveUI('exercise-guide');
+  const { uiMode, setUiMode, workoutDifficulty, setWorkoutDifficulty, logInteraction, updateTelemetry, adaptationConfig } = useRuntimeStore();
   const { hierarchy, elasticity, isHighlighted: isExerciseHighlighted, isStatic, isAssisted, isStressed } = useAdaptiveUI('active-exercise-select');
   const { isHighlighted: isActionHighlighted } = useAdaptiveUI('action-zone');
 
@@ -89,17 +95,13 @@ const AdaptiveWorkoutForm = () => {
   const [showGuide, setShowGuide] = useState(false);
   const [hasStartedSet, setHasStartedSet] = useState(false);
 
-  const currentGifUrl = useMemo(() => {
-    if (!currentExercise) return null;
-    if (currentExercise.gifUrl) return currentExercise.gifUrl;
-    return exerciseData.exercises.find(ex => ex.id === currentExercise.id)?.gifUrl || null;
-  }, [currentExercise]);
+  const currentGifUrl = getGuideUrl(currentExercise);
 
   const currentHierarchy = hierarchy;
 
   useEffect(() => {
-    setShowGuide(isAssisted);
-  }, [isAssisted]);
+    setShowGuide(false);
+  }, [currentExercise?.id]);
 
   const shouldPulse = !isStatic && (showActionHighlight || showStressedGlow) && isWorkoutActive && !isTimerActive && !isFinished;
 
@@ -114,7 +116,7 @@ const AdaptiveWorkoutForm = () => {
     setIsFinished(false);
     setHasStartedSet(false);
     setResetCountdown(0);
-  }, [currentExercise?.id, workoutDifficulty, uiMode, isAssisted, preset.weight, preset.reps, preset.duration, setIsTimerActive]);
+  }, [currentExercise?.id, workoutDifficulty, preset.weight, preset.reps, preset.duration, setIsTimerActive]);
 
   useEffect(() => {
     let interval = null;
@@ -125,22 +127,13 @@ const AdaptiveWorkoutForm = () => {
         } else {
           if (timeLeft > 0) setTimeLeft((p) => p - 1);
           else {
-            setIsTimerActive(false);
-            setIsFinished(true);
-            handleAutoSave();
+            finishSet(preset.duration);
           }
         }
       }, 1000);
     }
     return () => clearInterval(interval);
   }, [isTimerActive, timeLeft, isStopwatch]);
-
-  const handleAutoSave = () => {
-    logSession({ exercise: currentExercise.name, weight, reps, duration: preset.duration, mode: uiMode });
-    updateTelemetry({ lastClickTime: Date.now() });
-    if (activeRoutineId) removeFromRoutine(activeRoutineId);
-    setResetCountdown(3);
-  };
 
   useEffect(() => {
     let timer = null;
@@ -164,7 +157,10 @@ const AdaptiveWorkoutForm = () => {
 
   const handleToggleTimer = () => {
     if (!canStart) return;
-    if (!hasStartedSet) setHasStartedSet(true);
+    if (!hasStartedSet) {
+      setHasStartedSet(true);
+      dispatch(completeGuideStep());
+    }
     setIsTimerActive(!isTimerActive);
     updateTelemetry({ lastClickTime: Date.now() });
   };
@@ -180,11 +176,15 @@ const AdaptiveWorkoutForm = () => {
 
   const handleSave = () => {
     if (!canSave) return;
+    finishSet(isStopwatch ? elapsedTime : preset.duration - timeLeft);
+  };
+
+  const finishSet = (duration) => {
     logSession({
       exercise: currentExercise.name,
       weight,
       reps,
-      duration: isStopwatch ? elapsedTime : preset.duration - timeLeft,
+      duration,
       mode: uiMode
     });
     setIsFinished(true);
@@ -194,6 +194,19 @@ const AdaptiveWorkoutForm = () => {
       removeFromRoutine(activeRoutineId);
     }
     setResetCountdown(3);
+    setShowGuide(false);
+    updateTelemetry({ lastClickTime: Date.now() });
+    if (isAssisted) {
+      setUiMode(UI_MODES.STANDARD);
+      logInteraction('onboarding_auto_switch', { from: uiMode, to: UI_MODES.STANDARD });
+      telemetryApi.postEvent({
+        timestamp: Date.now(),
+        eventType: 'mode_switch',
+        uiModeAtTime: UI_MODES.STANDARD,
+        themeAtTime: theme,
+        metadata: { trigger: 'onboarding_complete' }
+      });
+    }
   };
 
   return (
@@ -294,12 +307,15 @@ const AdaptiveWorkoutForm = () => {
         <button
           type="button"
           aria-expanded={showGuide && !!currentGifUrl}
-          onClick={() => setShowGuide(open => !open)}
+          onClick={() => {
+            if (!showGuide) dispatch(completeGuideStep());
+            setShowGuide(open => !open);
+          }}
           disabled={!currentGifUrl}
           title="Показати техніку виконання"
           aria-label="Показати техніку виконання"
           className={`p-3.5 rounded-2xl border-2 transition-all ${
-            showGuide && currentGifUrl ? 'bg-accent text-accent-text border-accent shadow-sm' :
+            (highlightGuide || showGuide) && currentGifUrl ? 'bg-accent text-accent-text border-accent shadow-sm' :
             'bg-slate-50 dark:bg-[var(--color-overlay)] border-slate-300 dark:border-white/10 text-slate-800 dark:text-white hover:border-slate-400 opacity-90 disabled:opacity-40 disabled:cursor-not-allowed shadow-sm'
           }`}
         >

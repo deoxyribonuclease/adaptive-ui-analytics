@@ -4,7 +4,7 @@ import { useTelemetry } from './hooks/useTelemetry';
 import { useMBRLAgent } from './hooks/useMBRLAgent';
 import { useSession } from './hooks/useSession';
 import { useAdaptiveUI } from './hooks/useAdaptiveUI';
-import { UI_MODES, setUiMode, setCurrentPage, logInteraction, setActiveHint, resetRuntime } from './store/runtimeSlice';
+import { UI_MODES, setUiMode, setCurrentPage, logInteraction, setActiveHint, completeGuideStep, resetRuntime } from './store/runtimeSlice';
 import { setOnboardingChoice, updateBaseline, toggleObserver } from './store/appSlice';
 import { persistor } from './store';
 
@@ -47,7 +47,7 @@ const HintNotification = () => {
             themeAtTime: theme,
             metadata: { hintId: activeHint.id }
         });
-        dispatch(setActiveHint(null));
+        dispatch(activeHint.id === 'step4_guide' ? completeGuideStep() : setActiveHint(null));
     };
 
     return (

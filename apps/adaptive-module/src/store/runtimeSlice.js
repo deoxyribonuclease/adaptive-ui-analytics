@@ -55,6 +55,7 @@ const initialState = {
     workoutDifficulty: WORKOUT_DIFFICULTY.MEDIUM,
     recommendedMode: UI_MODES.STANDARD,
     activeHint: null,
+    guideStepDone: false,
     focusHierarchy: { primary: 1, secondary: 1, tertiary: 1 },
     elasticity: 1.0,
     currentPage: 'workout',
@@ -75,7 +76,17 @@ const runtimeSlice = createSlice({
         },
 
         setUiMode: (state, action) => {
-            state.uiMode = action.payload;
+            if (state.uiMode !== action.payload) {
+                state.activeHint = null;
+                state.guideStepDone = false;
+                state.uiMode = action.payload;
+            }
+        },
+
+        completeGuideStep: (state) => {
+            if (state.uiMode !== UI_MODES.ASSISTED) return;
+            state.guideStepDone = true;
+            if (state.activeHint?.id === 'step4_guide') state.activeHint = null;
         },
 
         setWorkoutDifficulty: (state, action) => {
@@ -142,6 +153,7 @@ const runtimeSlice = createSlice({
             state.uiMode = UI_MODES.STANDARD;
             state.workoutDifficulty = WORKOUT_DIFFICULTY.MEDIUM;
             state.activeHint = null;
+            state.guideStepDone = false;
             state.focusHierarchy = { primary: 1, secondary: 1, tertiary: 1 };
             state.elasticity = 1.0;
             state.currentPage = 'workout';
@@ -158,6 +170,7 @@ export const {
     setWorkoutDifficulty,
     setRecommendedMode,
     setActiveHint,
+    completeGuideStep,
     setCurrentPage,
     setAdaptationConfig,
     logInteraction,

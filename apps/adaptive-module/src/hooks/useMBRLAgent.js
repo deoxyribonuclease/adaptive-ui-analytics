@@ -1,3 +1,4 @@
+import { getWorkoutHint } from '../utils/workoutHints';
 import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { store } from '../store/index';
@@ -6,11 +7,9 @@ import {
     updateWorldModel,
     setActiveHint,
     setRecommendedMode,
-    setUiMode,
     setFocusHierarchy,
     setElasticity,
     setAdaptationConfig,
-    logInteraction,
     incrementTickIndex,
     UI_MODES,
     DEFAULT_ADAPTATION_CONFIG
@@ -91,6 +90,7 @@ export const useMBRLAgent = () => {
                 uiMode = UI_MODES.STANDARD,
                 metricsTickIndex = 0,
                 activeHint,
+                guideStepDone,
                 adaptationConfig = DEFAULT_ADAPTATION_CONFIG
             } = runtimeState;
 
@@ -229,47 +229,20 @@ export const useMBRLAgent = () => {
             const timeSinceLastAction = now - (lastClickTime || now);
             const isConfused = focusStatus === 'confused';
 
-            if (!isAssisted && activeHint) {
+            const nextHint = isAssisted && !isResting && !isTimerActive
+                ? getWorkoutHint({ selectedMuscles, routine, activeRoutineId, currentExercise, guideStepDone })
+                : null;
+            const shouldShowHint = (isNewUser && timeSinceLastAction > 3000) || isConfused;
+
+            if (activeHint && activeHint.id !== nextHint?.id) {
                 dispatch(setActiveHint(null));
-            } else if (isAssisted && activeHint) {
-                let actionDone = false;
-                if (activeHint.id === 'step1_muscles' && selectedMuscles.length > 0) actionDone = true;
-                if (activeHint.id === 'step2_routine' && routine.length > 0) actionDone = true;
-                if (activeHint.id === 'step3_start' && activeRoutineId) actionDone = true;
-                if (activeHint.id === 'step4_play' && isTimerActive) {
-                    actionDone = true;
-                    dispatch(setUiMode(UI_MODES.STANDARD));
-                    dispatch(logInteraction({ type: 'onboarding_auto_switch', from: UI_MODES.ASSISTED, to: UI_MODES.STANDARD }));
-                    telemetryApi.postEvent({
-                        timestamp: Date.now(),
-                        eventType: 'mode_switch',
-                        uiModeAtTime: UI_MODES.STANDARD,
-                        themeAtTime: theme,
-                        metadata: { trigger: 'onboarding_complete' }
-                    });
-                }
-                if (actionDone || isResting) dispatch(setActiveHint(null));
             }
-
-            const shouldShowHint = isAssisted && !isResting && (
-                (isNewUser && timeSinceLastAction > 3000) ||
-                isConfused
-            );
-
-            if (shouldShowHint && !activeHint) {
-                if (selectedMuscles.length === 0) {
-                    dispatch(setActiveHint({ id: 'step1_muscles', text: "Крок 1: Оберіть м'язи на мапі", target: 'muscle-map' }));
-                    telemetryApi.postEvent({ timestamp: Date.now(), eventType: 'hint_shown', uiModeAtTime: uiMode, themeAtTime: theme, metadata: { hintId: 'step1_muscles' } });
-                } else if (routine.length === 0) {
-                    dispatch(setActiveHint({ id: 'step2_routine', text: 'Крок 2: Додайте вправу до комплексу (+)', target: 'exercise-select' }));
-                    telemetryApi.postEvent({ timestamp: Date.now(), eventType: 'hint_shown', uiModeAtTime: uiMode, themeAtTime: theme, metadata: { hintId: 'step2_routine' } });
-                } else if (!activeRoutineId) {
-                    dispatch(setActiveHint({ id: 'step3_start', text: 'Крок 3: Натисніть Play у списку вправ', target: 'routine-list' }));
-                    telemetryApi.postEvent({ timestamp: Date.now(), eventType: 'hint_shown', uiModeAtTime: uiMode, themeAtTime: theme, metadata: { hintId: 'step3_start' } });
-                } else if (!isTimerActive) {
-                    dispatch(setActiveHint({ id: 'step4_play', text: 'Крок 4: Почніть підхід', target: 'action-zone' }));
-                    telemetryApi.postEvent({ timestamp: Date.now(), eventType: 'hint_shown', uiModeAtTime: uiMode, themeAtTime: theme, metadata: { hintId: 'step4_play' } });
-                }
+            if (nextHint && shouldShowHint && nextHint.id !== activeHint?.id) {
+                dispatch(setActiveHint(nextHint));
+                telemetryApi.postEvent({
+                    timestamp: now, eventType: 'hint_shown', uiModeAtTime: uiMode,
+                    themeAtTime: theme, metadata: { hintId: nextHint.id }
+                });
             }
 
             dispatch(incrementTickIndex());
