@@ -325,7 +325,7 @@ const AdaptiveWorkoutForm = () => {
 
       {availableExercises.length > 1 && (
         <div
-          className="mb-5 flex flex-wrap gap-1.5 transition-opacity duration-700 adaptive-fade"
+          className="mb-5 flex max-h-24 flex-wrap gap-1.5 overflow-y-auto custom-scrollbar transition-opacity duration-700 adaptive-fade"
           style={{ opacity: currentHierarchy?.secondary !== undefined ? currentHierarchy.secondary : 1 }}
         >
           {availableExercises.map(ex => (
@@ -333,7 +333,7 @@ const AdaptiveWorkoutForm = () => {
               key={ex.id}
               onClick={() => setCurrentExerciseById(ex.id)}
               disabled={(hasStartedSet || isFinished) && !isFinished}
-              className={`px-3 py-1.5 rounded-xl text-[9px] font-black uppercase transition-all ${
+              className={`h-7 px-3 rounded-xl text-[9px] leading-tight font-black uppercase transition-all ${
                 currentExercise?.id === ex.id
                   ? 'bg-accent text-accent-text border-2 border-accent shadow-sm'
                   : 'bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-white/10 hover:border-slate-400'
