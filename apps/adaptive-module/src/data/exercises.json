@@ -8,7 +8,6 @@
         "triceps",
         "deltoids"
       ],
-      "videoUrl": "https://www.youtube.com/watch?v=rT7DgCr-3ps",
       "presets": {
         "ЛЕГКО": {
           "reps": 12,
@@ -25,7 +24,8 @@
           "weight": 100,
           "duration": 90
         }
-      }
+      },
+      "gifUrl": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/pectorals/barbell-bench-press.gif"
     },
     {
       "id": "push-ups",
@@ -34,7 +34,6 @@
         "chest",
         "triceps"
       ],
-      "videoUrl": "https://www.youtube.com/watch?v=IODxDxX7oi4",
       "presets": {
         "ЛЕГКО": {
           "reps": 10,
@@ -51,7 +50,8 @@
           "weight": 0,
           "duration": 60
         }
-      }
+      },
+      "gifUrl": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/pectorals/push-up.gif"
     },
     {
       "id": "incline-press",
@@ -60,7 +60,6 @@
         "chest",
         "deltoids"
       ],
-      "videoUrl": "https://www.youtube.com/watch?v=8iPZqay_29k",
       "presets": {
         "ЛЕГКО": {
           "reps": 12,
@@ -77,7 +76,8 @@
           "weight": 36,
           "duration": 80
         }
-      }
+      },
+      "gifUrl": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/pectorals/dumbbell-incline-bench-press.gif"
     },
     {
       "id": "cable-flys",
@@ -85,7 +85,6 @@
       "muscles": [
         "chest"
       ],
-      "videoUrl": "https://www.youtube.com/watch?v=W7H9SCDlW04",
       "presets": {
         "ЛЕГКО": {
           "reps": 15,
@@ -102,7 +101,8 @@
           "weight": 30,
           "duration": 60
         }
-      }
+      },
+      "gifUrl": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/pectorals/cable-standing-fly.gif"
     },
     {
       "id": "squats",
@@ -111,7 +111,6 @@
         "quadriceps",
         "gluteal"
       ],
-      "videoUrl": "https://www.youtube.com/watch?v=gcNh17Ckjgg",
       "presets": {
         "ЛЕГКО": {
           "reps": 15,
@@ -128,7 +127,8 @@
           "weight": 120,
           "duration": 90
         }
-      }
+      },
+      "gifUrl": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/glutes/barbell-full-squat.gif"
     },
     {
       "id": "leg-press",
@@ -138,7 +138,6 @@
         "gluteal",
         "hamstring"
       ],
-      "videoUrl": "https://www.youtube.com/watch?v=OQp_ST9oN-U",
       "presets": {
         "ЛЕГКО": {
           "reps": 15,
@@ -155,7 +154,8 @@
           "weight": 180,
           "duration": 75
         }
-      }
+      },
+      "gifUrl": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/glutes/sled-45-leg-press.gif"
     },
     {
       "id": "lunges",
@@ -165,7 +165,6 @@
         "gluteal",
         "hamstring"
       ],
-      "videoUrl": "https://www.youtube.com/watch?v=D7KaRcUTQeE",
       "presets": {
         "ЛЕГКО": {
           "reps": 12,
@@ -182,7 +181,8 @@
           "weight": 20,
           "duration": 70
         }
-      }
+      },
+      "gifUrl": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/glutes/dumbbell-lunge.gif"
     },
     {
       "id": "leg-extensions",
@@ -190,7 +190,6 @@
       "muscles": [
         "quadriceps"
       ],
-      "videoUrl": "https://www.youtube.com/watch?v=gcNh17Ckjgg",
       "presets": {
         "ЛЕГКО": {
           "reps": 15,
@@ -207,7 +206,8 @@
           "weight": 40,
           "duration": 60
         }
-      }
+      },
+      "gifUrl": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/quads/lever-leg-extension.gif"
     },
     {
       "id": "leg-curls",
@@ -215,7 +215,6 @@
       "muscles": [
         "hamstring"
       ],
-      "videoUrl": "https://www.youtube.com/watch?v=1F2b_tU6u-k",
       "presets": {
         "ЛЕГКО": {
           "reps": 15,
@@ -232,7 +231,8 @@
           "weight": 40,
           "duration": 60
         }
-      }
+      },
+      "gifUrl": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/hamstrings/lever-lying-leg-curl.gif"
     },
     {
       "id": "calf-raises",
@@ -240,7 +240,6 @@
       "muscles": [
         "calves"
       ],
-      "videoUrl": "https://www.youtube.com/watch?v=jrtewIy1lTQ",
       "presets": {
         "ЛЕГКО": {
           "reps": 20,
@@ -257,7 +256,8 @@
           "weight": 60,
           "duration": 70
         }
-      }
+      },
+      "gifUrl": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/calves/dumbbell-standing-calf-raise.gif"
     },
     {
       "id": "adductor-machine",
@@ -265,7 +265,6 @@
       "muscles": [
         "adductor"
       ],
-      "videoUrl": "https://www.youtube.com/watch?v=gcNh17Ckjgg",
       "presets": {
         "ЛЕГКО": {
           "reps": 15,
@@ -282,7 +281,8 @@
           "weight": 55,
           "duration": 70
         }
-      }
+      },
+      "gifUrl": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/adductors/lever-seated-hip-adduction.gif"
     },
     {
       "id": "abductor-machine",
@@ -291,7 +291,6 @@
         "abductor",
         "gluteal"
       ],
-      "videoUrl": "https://www.youtube.com/watch?v=OQp_ST9oN-U",
       "presets": {
         "ЛЕГКО": {
           "reps": 15,
@@ -308,7 +307,8 @@
           "weight": 55,
           "duration": 70
         }
-      }
+      },
+      "gifUrl": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/abductors/lever-seated-hip-abduction.gif"
     },
     {
       "id": "deadlift",
@@ -319,7 +319,6 @@
         "gluteal",
         "trapezius"
       ],
-      "videoUrl": "https://www.youtube.com/watch?v=ytGaGIn3SjE",
       "presets": {
         "ЛЕГКО": {
           "reps": 10,
@@ -336,7 +335,8 @@
           "weight": 160,
           "duration": 100
         }
-      }
+      },
+      "gifUrl": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/glutes/barbell-deadlift.gif"
     },
     {
       "id": "pull-ups",
@@ -347,7 +347,6 @@
         "biceps",
         "back"
       ],
-      "videoUrl": "https://www.youtube.com/watch?v=eGo4IY-QGiU",
       "presets": {
         "ЛЕГКО": {
           "reps": 8,
@@ -364,7 +363,8 @@
           "weight": 5,
           "duration": 75
         }
-      }
+      },
+      "gifUrl": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/lats/pull-up.gif"
     },
     {
       "id": "lat-pulldown",
@@ -374,7 +374,6 @@
         "biceps",
         "back"
       ],
-      "videoUrl": "https://www.youtube.com/watch?v=54R9n2Y7n7I",
       "presets": {
         "ЛЕГКО": {
           "reps": 12,
@@ -391,7 +390,8 @@
           "weight": 70,
           "duration": 75
         }
-      }
+      },
+      "gifUrl": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/lats/cable-pulldown.gif"
     },
     {
       "id": "barbell-row",
@@ -402,7 +402,6 @@
         "lower-back",
         "back"
       ],
-      "videoUrl": "https://www.youtube.com/watch?v=hS06aG2VjYc",
       "presets": {
         "ЛЕГКО": {
           "reps": 12,
@@ -419,7 +418,8 @@
           "weight": 80,
           "duration": 75
         }
-      }
+      },
+      "gifUrl": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/upper-back/barbell-bent-over-row.gif"
     },
     {
       "id": "hyperextensions",
@@ -428,7 +428,6 @@
         "lower-back",
         "gluteal"
       ],
-      "videoUrl": "https://www.youtube.com/watch?v=ytGaGIn3SjE",
       "presets": {
         "ЛЕГКО": {
           "reps": 15,
@@ -445,7 +444,8 @@
           "weight": 20,
           "duration": 70
         }
-      }
+      },
+      "gifUrl": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/spine/hyperextension.gif"
     },
     {
       "id": "overhead-press",
@@ -454,7 +454,6 @@
         "deltoids",
         "triceps"
       ],
-      "videoUrl": "https://www.youtube.com/watch?v=F3QY3L-h7mU",
       "presets": {
         "ЛЕГКО": {
           "reps": 12,
@@ -471,7 +470,8 @@
           "weight": 60,
           "duration": 75
         }
-      }
+      },
+      "gifUrl": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/delts/barbell-standing-close-grip-military-press.gif"
     },
     {
       "id": "lateral-raises",
@@ -479,7 +479,6 @@
       "muscles": [
         "deltoids"
       ],
-      "videoUrl": "https://www.youtube.com/watch?v=F3QY3L-h7mU",
       "presets": {
         "ЛЕГКО": {
           "reps": 15,
@@ -496,7 +495,8 @@
           "weight": 15,
           "duration": 60
         }
-      }
+      },
+      "gifUrl": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/delts/dumbbell-lateral-raise.gif"
     },
     {
       "id": "face-pulls",
@@ -506,7 +506,6 @@
         "trapezius",
         "upper-back"
       ],
-      "videoUrl": "https://www.youtube.com/watch?v=hS06aG2VjYc",
       "presets": {
         "ЛЕГКО": {
           "reps": 15,
@@ -523,7 +522,8 @@
           "weight": 45,
           "duration": 60
         }
-      }
+      },
+      "gifUrl": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/delts/cable-rear-delt-row-with-rope.gif"
     },
     {
       "id": "bicep-curls",
@@ -531,7 +531,6 @@
       "muscles": [
         "biceps"
       ],
-      "videoUrl": "https://www.youtube.com/watch?v=H6jIeNkGHuA",
       "presets": {
         "ЛЕГКО": {
           "reps": 15,
@@ -548,7 +547,8 @@
           "weight": 45,
           "duration": 70
         }
-      }
+      },
+      "gifUrl": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/biceps/barbell-curl.gif"
     },
     {
       "id": "hammer-curls",
@@ -557,7 +557,6 @@
         "biceps",
         "forearm"
       ],
-      "videoUrl": "https://www.youtube.com/watch?v=H6jIeNkGHuA",
       "presets": {
         "ЛЕГКО": {
           "reps": 15,
@@ -574,7 +573,8 @@
           "weight": 35,
           "duration": 70
         }
-      }
+      },
+      "gifUrl": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/biceps/dumbbell-hammer-curl.gif"
     },
     {
       "id": "tricep-extensions",
@@ -582,7 +582,6 @@
       "muscles": [
         "triceps"
       ],
-      "videoUrl": "https://www.youtube.com/watch?v=QzrRGGTtyCQ",
       "presets": {
         "ЛЕГКО": {
           "reps": 15,
@@ -599,7 +598,8 @@
           "weight": 40,
           "duration": 60
         }
-      }
+      },
+      "gifUrl": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/triceps/cable-pushdown-with-rope-attachment.gif"
     },
     {
       "id": "skull-crushers",
@@ -607,7 +607,6 @@
       "muscles": [
         "triceps"
       ],
-      "videoUrl": "https://www.youtube.com/watch?v=lO1c7J7m0hI",
       "presets": {
         "ЛЕГКО": {
           "reps": 12,
@@ -624,7 +623,8 @@
           "weight": 45,
           "duration": 70
         }
-      }
+      },
+      "gifUrl": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/triceps/barbell-lying-triceps-extension-skull-crusher.gif"
     },
     {
       "id": "wrist-curls",
@@ -632,7 +632,6 @@
       "muscles": [
         "forearm"
       ],
-      "videoUrl": "https://www.youtube.com/watch?v=H6jIeNkGHuA",
       "presets": {
         "ЛЕГКО": {
           "reps": 20,
@@ -649,7 +648,8 @@
           "weight": 30,
           "duration": 60
         }
-      }
+      },
+      "gifUrl": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/forearms/barbell-palms-up-wrist-curl-over-a-bench.gif"
     },
     {
       "id": "crunches",
@@ -657,7 +657,6 @@
       "muscles": [
         "abs"
       ],
-      "videoUrl": "https://www.youtube.com/watch?v=3ETLh7c0osE",
       "presets": {
         "ЛЕГКО": {
           "reps": 15,
@@ -674,7 +673,8 @@
           "weight": 0,
           "duration": 75
         }
-      }
+      },
+      "gifUrl": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/abs/crunch-floor.gif"
     },
     {
       "id": "planks",
@@ -684,7 +684,6 @@
         "obliques",
         "lower-back"
       ],
-      "videoUrl": "https://www.youtube.com/watch?v=3ETLh7c0osE",
       "presets": {
         "ЛЕГКО": {
           "reps": 1,
@@ -701,16 +700,16 @@
           "weight": 0,
           "duration": 120
         }
-      }
+      },
+      "gifUrl": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/abs/weighted-front-plank.gif"
     },
     {
       "id": "russian-twists",
-      "name": "Російські скручування",
+      "name": "Скручування",
       "muscles": [
         "obliques",
         "abs"
       ],
-      "videoUrl": "https://www.youtube.com/watch?v=zT5G4Yt0Lp8",
       "presets": {
         "ЛЕГКО": {
           "reps": 20,
@@ -727,7 +726,8 @@
           "weight": 20,
           "duration": 75
         }
-      }
+      },
+      "gifUrl": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/abs/russian-twist.gif"
     },
     {
       "id": "leg-raises",
@@ -735,7 +735,6 @@
       "muscles": [
         "abs"
       ],
-      "videoUrl": "https://www.youtube.com/watch?v=3ETLh7c0osE",
       "presets": {
         "ЛЕГКО": {
           "reps": 12,
@@ -752,7 +751,8 @@
           "weight": 5,
           "duration": 70
         }
-      }
+      },
+      "gifUrl": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/abs/lying-leg-hip-raise.gif"
     },
     {
       "id": "neck-curls",
@@ -760,7 +760,6 @@
       "muscles": [
         "neck"
       ],
-      "videoUrl": "https://www.youtube.com/watch?v=IODxDxX7oi4",
       "presets": {
         "ЛЕГКО": {
           "reps": 15,
@@ -777,7 +776,8 @@
           "weight": 20,
           "duration": 60
         }
-      }
+      },
+      "gifUrl": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/levator-scapulae/side-push-neck-stretch.gif"
     }
   ]
 }

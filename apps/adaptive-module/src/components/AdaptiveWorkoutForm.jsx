@@ -2,7 +2,8 @@ import React, { useState, useEffect, useMemo } from 'react';
 import useStore from '../store/useStore';
 import { useAdaptiveUI } from '../hooks/useAdaptiveUI';
 import useRuntimeStore, { UI_MODES, WORKOUT_DIFFICULTY } from '../store/useRuntimeStore';
-import { Play, Pause, RotateCcw, Video, X, Sparkles, CheckCircle, Dumbbell } from 'lucide-react';
+import { Play, Pause, RotateCcw, HelpCircle, X, Sparkles, CheckCircle, Dumbbell } from 'lucide-react';
+import exerciseData from '../data/exercises.json';
 
 const formatTime = (seconds) => {
   const mins = Math.floor(seconds / 60);
@@ -84,8 +85,15 @@ const AdaptiveWorkoutForm = () => {
   const [isStopwatch, setIsStopwatch] = useState(false);
   const [isFinished, setIsFinished] = useState(false);
   const [resetCountdown, setResetCountdown] = useState(0);
-  const [showVideo, setShowVideo] = useState(false);
+  const [showGuide, setShowGuide] = useState(false);
+  const [gifError, setGifError] = useState(false);
   const [hasStartedSet, setHasStartedSet] = useState(false);
+
+  const currentGifUrl = useMemo(() => {
+    if (!currentExercise) return null;
+    if (currentExercise.gifUrl) return currentExercise.gifUrl;
+    return exerciseData.exercises.find(ex => ex.id === currentExercise.id)?.gifUrl || null;
+  }, [currentExercise]);
 
   const currentHierarchy = hierarchy;
 
@@ -102,8 +110,9 @@ const AdaptiveWorkoutForm = () => {
     setIsFinished(false);
     setHasStartedSet(false);
     setResetCountdown(0);
-    if (isAssisted) setShowVideo(true);
-    else setShowVideo(false);
+    setGifError(false);
+    if (isAssisted) setShowGuide(true);
+    else setShowGuide(false);
   }, [currentExercise?.id, workoutDifficulty, uiMode, isAssisted, preset.weight, preset.reps, preset.duration, setIsTimerActive]);
 
   useEffect(() => {
@@ -274,14 +283,16 @@ const AdaptiveWorkoutForm = () => {
           </select>
         </div>
         <button
-          onClick={() => setShowVideo(!showVideo)}
+          onClick={() => setShowGuide(!showGuide)}
           disabled={!currentExercise}
-          className={`p-3.5 rounded-2xl border-2 border-slate-300 dark:border-white/10 transition-all ${
-            showVideo ? 'bg-red-500/15 border-red-500/30 text-red-500' :
-            'bg-slate-50 dark:bg-[var(--color-overlay)] text-slate-800 dark:text-white hover:border-slate-400 opacity-90 disabled:opacity-40 disabled:cursor-not-allowed shadow-sm'
+          title="Показати техніку виконання"
+          aria-label="Показати техніку виконання"
+          className={`p-3.5 rounded-2xl border-2 transition-all ${
+            showGuide ? 'bg-accent text-accent-text border-accent shadow-sm' :
+            'bg-slate-50 dark:bg-[var(--color-overlay)] border-slate-300 dark:border-white/10 text-slate-800 dark:text-white hover:border-slate-400 opacity-90 disabled:opacity-40 disabled:cursor-not-allowed shadow-sm'
           }`}
         >
-          <Video size={18} />
+          <HelpCircle size={18} />
         </button>
       </div>
 
@@ -307,18 +318,35 @@ const AdaptiveWorkoutForm = () => {
         </div>
       )}
 
-      {showVideo && currentExercise?.videoUrl && (
-        <div className="mb-6 rounded-2xl overflow-hidden border-2 border-slate-300 dark:border-white/10 aspect-video relative bg-black shadow-lg animate-in fade-in zoom-in-95 duration-300">
-          <iframe
-            src={currentExercise.videoUrl.includes('watch?v=') ? currentExercise.videoUrl.replace('watch?v=', 'embed/') : currentExercise.videoUrl}
-            title={currentExercise.name}
-            className="w-full h-full border-0 pointer-events-auto"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-          />
-          <button onClick={() => setShowVideo(false)} className="absolute top-2 right-2 p-1.5 bg-black/60 text-white rounded-full hover:bg-black transition-colors">
-            <X size={14} />
-          </button>
+      {showGuide && currentGifUrl && (
+        <div className="mb-6 rounded-2xl overflow-hidden border-2 border-slate-300 dark:border-white/10 bg-white shadow-lg animate-in fade-in zoom-in-95 duration-300">
+          <div className="flex items-center justify-between px-4 py-2 bg-slate-100 border-b border-slate-200">
+            <span className="text-[11px] font-black uppercase tracking-wider text-slate-700 truncate pr-2">
+              {currentExercise.name}
+            </span>
+            <button
+              onClick={() => setShowGuide(false)}
+              aria-label="Закрити підказку"
+              className="p-1 text-slate-500 rounded-full hover:bg-slate-200 hover:text-slate-900 transition-colors"
+            >
+              <X size={14} />
+            </button>
+          </div>
+          <div className="flex items-center justify-center p-3 bg-white min-h-[160px]">
+            {gifError ? (
+              <span className="text-xs font-semibold text-slate-500 text-center px-4">
+                Не вдалося завантажити анімацію вправи. Перевірте підключення до інтернету.
+              </span>
+            ) : (
+              <img
+                key={currentExercise.id}
+                src={currentGifUrl}
+                alt={currentExercise.name}
+                onError={() => setGifError(true)}
+                className="w-full max-h-60 object-contain rounded-lg select-none"
+              />
+            )}
+          </div>
         </div>
       )}
 

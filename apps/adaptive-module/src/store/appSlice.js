@@ -1,4 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit';
+import { REHYDRATE } from 'redux-persist';
 import exerciseData from '../data/exercises.json';
 
 const initialState = {
@@ -150,6 +151,22 @@ const appSlice = createSlice({
                 state.seenHints.push(action.payload);
             }
         }
+    },
+    extraReducers: (builder) => {
+        builder.addCase(REHYDRATE, (state, action) => {
+            if (!action.payload?.app) return;
+            state.exercises = [...exerciseData.exercises];
+            if (state.currentExercise?.id) {
+                const fresh = exerciseData.exercises.find(ex => ex.id === state.currentExercise.id);
+                if (fresh) state.currentExercise = { ...fresh };
+            }
+            if (Array.isArray(state.routine)) {
+                state.routine = state.routine.map(item => {
+                    const fresh = exerciseData.exercises.find(ex => ex.id === item.id);
+                    return fresh ? { ...fresh, routineId: item.routineId } : item;
+                });
+            }
+        });
     }
 });
 
