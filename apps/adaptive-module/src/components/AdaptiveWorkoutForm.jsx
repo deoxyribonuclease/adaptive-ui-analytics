@@ -99,10 +99,6 @@ const AdaptiveWorkoutForm = () => {
 
   const currentHierarchy = hierarchy;
 
-  useEffect(() => {
-    setShowGuide(false);
-  }, [currentExercise?.id]);
-
   const shouldPulse = !isStatic && (showActionHighlight || showStressedGlow) && isWorkoutActive && !isTimerActive && !isFinished;
 
   const preset = currentExercise?.presets?.[workoutDifficulty] || currentExercise?.presets?.['СЕРЕДНЬО'] || { weight: 0, reps: 0, duration: 60 };
@@ -194,7 +190,7 @@ const AdaptiveWorkoutForm = () => {
       removeFromRoutine(activeRoutineId);
     }
     setResetCountdown(3);
-    setShowGuide(false);
+    if (!routine.some(item => item.routineId !== activeRoutineId)) setShowGuide(false);
     updateTelemetry({ lastClickTime: Date.now() });
     if (isAssisted) {
       setUiMode(UI_MODES.STANDARD);
