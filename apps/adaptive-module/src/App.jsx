@@ -155,7 +155,7 @@ const App = () => {
     };
 
     return (
-        <div className="min-h-screen bg-[#EEF2F6] dark:bg-[var(--color-bg)] text-slate-900 dark:text-text-primary font-sans pb-20 relative overflow-x-hidden theme-transition">
+        <div className="min-h-screen bg-[#EEF2F6] dark:bg-[var(--color-bg)] text-slate-900 dark:text-text-primary font-sans pb-20 relative overflow-x-clip theme-transition">
             <ThemeSync />
             <WelcomeModal />
             <HintNotification />
@@ -273,12 +273,10 @@ const App = () => {
 
             <main className="container mx-auto px-4 py-6 max-w-[1400px] relative z-10">
                 {currentPage === 'workout' ? (
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-start">
-                        <MuscleMap />
-                        <RoutineBuilder />
-                        <div className="relative">
-                            <AdaptiveWorkoutForm />
-                        </div>
+                    <div className="workout-layout grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-start">
+                        <div className="workout-map h-full"><MuscleMap /></div>
+                        <div className="workout-routine h-full"><RoutineBuilder /></div>
+                        <AdaptiveWorkoutForm />
                     </div>
                 ) : (
                     <WorkoutHistory />

@@ -85,7 +85,6 @@ const AdaptiveWorkoutForm = () => {
   const [isStopwatch, setIsStopwatch] = useState(false);
   const [isFinished, setIsFinished] = useState(false);
   const [resetCountdown, setResetCountdown] = useState(0);
-  const guideRef = React.useRef(null);
   const [showGuide, setShowGuide] = useState(false);
   const [gifError, setGifError] = useState(false);
   const [hasStartedSet, setHasStartedSet] = useState(false);
@@ -97,6 +96,14 @@ const AdaptiveWorkoutForm = () => {
   }, [currentExercise]);
 
   const currentHierarchy = hierarchy;
+
+  useEffect(() => {
+    setShowGuide(isAssisted);
+  }, [isAssisted]);
+
+  useEffect(() => {
+    setGifError(false);
+  }, [currentGifUrl]);
 
   const shouldPulse = !isStatic && (showActionHighlight || showStressedGlow) && isWorkoutActive && !isTimerActive && !isFinished;
 
@@ -111,8 +118,6 @@ const AdaptiveWorkoutForm = () => {
     setIsFinished(false);
     setHasStartedSet(false);
     setResetCountdown(0);
-    setGifError(false);
-    guideRef.current?.close();
   }, [currentExercise?.id, workoutDifficulty, uiMode, isAssisted, preset.weight, preset.reps, preset.duration, setIsTimerActive]);
 
   useEffect(() => {
@@ -196,8 +201,44 @@ const AdaptiveWorkoutForm = () => {
   };
 
   return (
+    <>
+      {showGuide && currentGifUrl && (
+        <aside
+          aria-label={currentExercise.name}
+          className="exercise-guide sticky top-2 z-30 flex items-center gap-2 rounded-2xl border border-[var(--color-border-strong)] bg-[var(--color-card)] text-[var(--color-text-primary)] p-2 shadow-card lg:flex-col lg:items-stretch lg:p-4"
+        >
+          <header className="flex items-center flex-1 min-w-0 justify-between gap-1 lg:flex-none">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider text-accent">Техніка виконання</p>
+              <h2 className="text-sm font-black break-words">{currentExercise?.name}</h2>
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowGuide(false)}
+              aria-label="Закрити підказку"
+              className="rounded-full bg-[var(--color-overlay)] p-3 hover:bg-[var(--color-overlay-hover)] focus-visible:outline-accent"
+            >
+              <X size={20} />
+            </button>
+          </header>
+          <div className="flex w-[46%] h-[min(20dvh,10rem)] items-center justify-center lg:w-full lg:h-[min(38dvh,20rem)]">
+            {gifError ? (
+              <p role="alert" className="overflow-auto max-h-full text-center text-xs text-[var(--color-text-secondary)]">
+                Не вдалося завантажити анімацію вправи. Перевірте підключення до інтернету.
+              </p>
+            ) : (
+              <img
+                src={currentGifUrl}
+                alt={currentExercise?.name}
+                onError={() => setGifError(true)}
+                className="h-full w-full select-none object-contain dark:invert dark:hue-rotate-180 dark:mix-blend-screen"
+              />
+            )}
+          </div>
+        </aside>
+      )}
     <div
-      className={`w-full h-full bg-white dark:bg-[var(--color-card)] border-2 border-slate-300 dark:border-[var(--color-border)] rounded-3xl sm:rounded-[36px] p-5 sm:p-6 xl:p-8 backdrop-blur-3xl shadow-card relative flex flex-col transition-all duration-700 min-h-[550px] ${
+      className={`workout-controls w-full h-full bg-white dark:bg-[var(--color-card)] border-2 border-slate-300 dark:border-[var(--color-border)] rounded-3xl sm:rounded-[36px] p-5 sm:p-6 xl:p-8 backdrop-blur-3xl shadow-card relative flex flex-col transition-all duration-700 min-h-[550px] ${
         showStressedGlow ? 'border-accent ring-2 ring-accent/40 shadow-[0_0_40px_var(--color-accent-glow)]' : ''
       }`}
     >
@@ -284,17 +325,16 @@ const AdaptiveWorkoutForm = () => {
         </div>
         <button
           type="button"
-          aria-haspopup="dialog"
+          aria-expanded={showGuide && !!currentGifUrl}
           onClick={() => {
             setGifError(false);
-            setShowGuide(true);
-            guideRef.current.showModal();
+            setShowGuide(open => !open);
           }}
           disabled={!currentGifUrl}
           title="Показати техніку виконання"
           aria-label="Показати техніку виконання"
           className={`p-3.5 rounded-2xl border-2 transition-all ${
-            showGuide || isAssisted ? 'bg-accent text-accent-text border-accent shadow-sm' :
+            showGuide && currentGifUrl ? 'bg-accent text-accent-text border-accent shadow-sm' :
             'bg-slate-50 dark:bg-[var(--color-overlay)] border-slate-300 dark:border-white/10 text-slate-800 dark:text-white hover:border-slate-400 opacity-90 disabled:opacity-40 disabled:cursor-not-allowed shadow-sm'
           }`}
         >
@@ -323,47 +363,6 @@ const AdaptiveWorkoutForm = () => {
           ))}
         </div>
       )}
-
-      <dialog
-        ref={guideRef}
-        aria-label={currentExercise?.name}
-        onClose={() => setShowGuide(false)}
-        onClick={event => {
-          if (event.target === event.currentTarget) event.currentTarget.close();
-        }}
-        className="m-auto w-[min(92vw,36rem)] max-h-[90dvh] overflow-auto overscroll-contain rounded-3xl border border-[var(--color-border-strong)] bg-[var(--color-card)] text-[var(--color-text-primary)] p-0 shadow-2xl backdrop:bg-black/60 backdrop:backdrop-blur-sm"
-      >
-        <div>
-          <header className="flex items-center justify-between gap-3 border-b border-[var(--color-border)] px-5 py-3">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-accent">Техніка виконання</p>
-              <h2 className="text-lg font-black">{currentExercise?.name}</h2>
-            </div>
-            <button
-              type="button"
-              onClick={() => guideRef.current.close()}
-              aria-label="Закрити підказку"
-              className="rounded-full bg-[var(--color-overlay)] p-3 hover:bg-[var(--color-overlay-hover)] focus-visible:outline-accent"
-            >
-              <X size={20} />
-            </button>
-          </header>
-          <div className="flex h-[min(62dvh,30rem)] items-center justify-center p-4">
-            {showGuide && (gifError ? (
-              <p role="alert" className="text-center text-sm text-[var(--color-text-secondary)]">
-                Не вдалося завантажити анімацію вправи. Перевірте підключення до інтернету.
-              </p>
-            ) : (
-              <img
-                src={currentGifUrl}
-                alt={currentExercise?.name}
-                onError={() => setGifError(true)}
-                className="h-full w-full select-none object-contain dark:invert dark:hue-rotate-180 dark:mix-blend-screen"
-              />
-            ))}
-          </div>
-        </div>
-      </dialog>
 
       <div
         className={`flex flex-col items-center justify-center p-6 bg-slate-50 dark:bg-white/5 rounded-3xl border-2 border-slate-300 dark:border-white/10 mb-6 relative overflow-hidden transition-all duration-500 ${
@@ -453,6 +452,7 @@ const AdaptiveWorkoutForm = () => {
         </button>
       </div>
     </div>
+    </>
   );
 };
 
