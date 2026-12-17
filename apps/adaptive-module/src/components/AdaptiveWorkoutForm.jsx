@@ -2,7 +2,8 @@ import React, { useState, useEffect, useMemo } from 'react';
 import useStore from '../store/useStore';
 import { useAdaptiveUI } from '../hooks/useAdaptiveUI';
 import useRuntimeStore, { UI_MODES, WORKOUT_DIFFICULTY } from '../store/useRuntimeStore';
-import { Play, Pause, RotateCcw, HelpCircle, X, Sparkles, CheckCircle, Dumbbell } from 'lucide-react';
+import { Play, Pause, RotateCcw, HelpCircle, Sparkles, CheckCircle, Dumbbell } from 'lucide-react';
+import ExerciseGuide from './ExerciseGuide';
 import exerciseData from '../data/exercises.json';
 
 const formatTime = (seconds) => {
@@ -86,7 +87,6 @@ const AdaptiveWorkoutForm = () => {
   const [isFinished, setIsFinished] = useState(false);
   const [resetCountdown, setResetCountdown] = useState(0);
   const [showGuide, setShowGuide] = useState(false);
-  const [gifError, setGifError] = useState(false);
   const [hasStartedSet, setHasStartedSet] = useState(false);
 
   const currentGifUrl = useMemo(() => {
@@ -100,10 +100,6 @@ const AdaptiveWorkoutForm = () => {
   useEffect(() => {
     setShowGuide(isAssisted);
   }, [isAssisted]);
-
-  useEffect(() => {
-    setGifError(false);
-  }, [currentGifUrl]);
 
   const shouldPulse = !isStatic && (showActionHighlight || showStressedGlow) && isWorkoutActive && !isTimerActive && !isFinished;
 
@@ -203,42 +199,14 @@ const AdaptiveWorkoutForm = () => {
   return (
     <>
       {showGuide && currentGifUrl && (
-        <aside
-          aria-label={currentExercise.name}
-          className="exercise-guide sticky top-2 z-30 flex items-center gap-2 rounded-2xl border border-[var(--color-border-strong)] bg-[var(--color-card)] text-[var(--color-text-primary)] p-2 shadow-card lg:flex-col lg:items-stretch lg:p-4"
-        >
-          <header className="flex items-center flex-1 min-w-0 justify-between gap-1 lg:flex-none">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-accent">Техніка виконання</p>
-              <h2 className="text-sm font-black break-words">{currentExercise?.name}</h2>
-            </div>
-            <button
-              type="button"
-              onClick={() => setShowGuide(false)}
-              aria-label="Закрити підказку"
-              className="rounded-full bg-[var(--color-overlay)] p-3 hover:bg-[var(--color-overlay-hover)] focus-visible:outline-accent"
-            >
-              <X size={20} />
-            </button>
-          </header>
-          <div className="flex w-[46%] h-[min(20dvh,10rem)] items-center justify-center lg:w-full lg:h-[min(38dvh,20rem)]">
-            {gifError ? (
-              <p role="alert" className="overflow-auto max-h-full text-center text-xs text-[var(--color-text-secondary)]">
-                Не вдалося завантажити анімацію вправи. Перевірте підключення до інтернету.
-              </p>
-            ) : (
-              <img
-                src={currentGifUrl}
-                alt={currentExercise?.name}
-                onError={() => setGifError(true)}
-                className="h-full w-full select-none object-contain dark:invert dark:hue-rotate-180 dark:mix-blend-screen"
-              />
-            )}
-          </div>
-        </aside>
+        <ExerciseGuide
+          name={currentExercise.name}
+          src={currentGifUrl}
+          onClose={() => setShowGuide(false)}
+        />
       )}
     <div
-      className={`workout-controls w-full h-full bg-white dark:bg-[var(--color-card)] border-2 border-slate-300 dark:border-[var(--color-border)] rounded-3xl sm:rounded-[36px] p-5 sm:p-6 xl:p-8 backdrop-blur-3xl shadow-card relative flex flex-col transition-all duration-700 min-h-[550px] ${
+      className={`w-full h-full bg-white dark:bg-[var(--color-card)] border-2 border-slate-300 dark:border-[var(--color-border)] rounded-3xl sm:rounded-[36px] p-5 sm:p-6 xl:p-8 backdrop-blur-3xl shadow-card relative flex flex-col transition-all duration-700 min-h-[550px] ${
         showStressedGlow ? 'border-accent ring-2 ring-accent/40 shadow-[0_0_40px_var(--color-accent-glow)]' : ''
       }`}
     >
@@ -326,10 +294,7 @@ const AdaptiveWorkoutForm = () => {
         <button
           type="button"
           aria-expanded={showGuide && !!currentGifUrl}
-          onClick={() => {
-            setGifError(false);
-            setShowGuide(open => !open);
-          }}
+          onClick={() => setShowGuide(open => !open)}
           disabled={!currentGifUrl}
           title="Показати техніку виконання"
           aria-label="Показати техніку виконання"
